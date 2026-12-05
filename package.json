@@ -74,6 +74,7 @@
     "webpack-dev-server": "^5.2.7"
   },
   "jest": {
+    "globalSetup": "./test/helpers/build-price-table.js",
     "testEnvironment": "node",
     "testMatch": [
       "<rootDir>/test/**/*.test.js"
