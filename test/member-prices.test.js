@@ -14,8 +14,8 @@ const { percentOf } = require('../src/rounding');
 const gbSingles = () => table.filter((row) => row.region === 'GB' && row.quantity === 1);
 const TIERS = ['none', 'silver', 'gold'];
 
-test('the table has 96000 rows', () => {
-  expect(table.length).toBe(96000);
+test('the table has 2400000 rows', () => {
+  expect(table.length).toBe(2400000);
 });
 
 test('gold takes 10 percent off every GB single-unit price in the table', () => {

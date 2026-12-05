@@ -6,7 +6,7 @@ const products = require('../../data/products.json');
 const { priceFor } = require('../../src/price-table');
 
 const REGIONS = ['GB', 'IE', 'FR', 'DE'];
-const MAX_QUANTITY = 60;
+const MAX_QUANTITY = 1500;
 const TABLE_FILE = path.join(__dirname, '..', '.generated', 'price-table.json');
 
 module.exports = async function buildPriceTable() {

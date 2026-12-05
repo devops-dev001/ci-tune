@@ -11,20 +11,20 @@ beforeAll(() => {
 const { freeUnits, payForUnits } = require('../src/promotions');
 
 // Promotion rule used here: "buy N, get one free". Every (N + 1)th unit is free.
-// The table has one price per product, region and quantity from 1 to 60.
+// The table has one price per product, region and quantity from 1 to 1500.
 // These tests take real prices from the table, so a missing table fails every test below.
 // The totals must stay whole pence and must never go below zero or above the full price.
 
-test('the table has 96000 rows', () => {
-  expect(table.length).toBe(96000);
+test('the table has 2400000 rows', () => {
+  expect(table.length).toBe(2400000);
 });
 
 test('buy 2 get 1 free gives 1 free unit for 3 and 0 for 2', () => {
   expect([table.length > 0, freeUnits(3, 2), freeUnits(2, 2)]).toEqual([true, 1, 0]);
 });
 
-test('buy 2 get 1 free over the table row count frees 32000 units', () => {
-  expect(freeUnits(table.length, 2)).toBe(32000);
+test('buy 2 get 1 free over the table row count frees 800000 units', () => {
+  expect(freeUnits(table.length, 2)).toBe(800000);
 });
 
 test('3 units at a table price pay for 2', () => {
@@ -58,8 +58,8 @@ test('more units never cost less for the first table price', () => {
   expect(totals.filter((total, i) => i > 0 && total < totals[i - 1])).toEqual([]);
 });
 
-test('buy 1 get 1 free over the table row count frees 48000 units', () => {
-  expect(freeUnits(table.length, 1)).toBe(48000);
+test('buy 1 get 1 free over the table row count frees 1200000 units', () => {
+  expect(freeUnits(table.length, 1)).toBe(1200000);
 });
 
 test('free units are never more than the units bought, for every table row', () => {

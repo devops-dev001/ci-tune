@@ -28,7 +28,7 @@ const priceOf = (sku, region, quantity) => {
 };
 
 test('table has one row for every product, region and quantity', () => {
-  expect(table.length).toBe(400 * 4 * 60);
+  expect(table.length).toBe(400 * 4 * 1500);
 });
 
 test('every row has sku, region, quantity and pence', () => {
@@ -45,8 +45,8 @@ test('regions are GB, IE, FR and DE', () => {
   expect([...new Set(table.map((row) => row.region))]).toEqual(REGIONS);
 });
 
-test('quantities run from 1 to 60 and are whole numbers', () => {
-  const bad = table.filter((row) => !Number.isInteger(row.quantity) || row.quantity < 1 || row.quantity > 60);
+test('quantities run from 1 to 1500 and are whole numbers', () => {
+  const bad = table.filter((row) => !Number.isInteger(row.quantity) || row.quantity < 1 || row.quantity > 1500);
   expect(bad).toEqual([]);
 });
 

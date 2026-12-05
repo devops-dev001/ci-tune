@@ -1,8 +1,8 @@
 const { applyCoupon, couponSaving } = require('../src/coupons');
 const { sampleCarts } = require('./helpers/sample-carts');
-const { CARTS_PER_TEST } = require('./helpers/sample-size');
+const { CARTS_PER_COUPON_TEST } = require('./helpers/sample-size');
 
-const cartTotals = (seed, unit) => sampleCarts(CARTS_PER_TEST, seed).map((cart) => cart.items.reduce((sum, item) => sum + item.quantity * unit, 0));
+const cartTotals = (seed, unit) => sampleCarts(CARTS_PER_COUPON_TEST, seed).map((cart) => cart.items.reduce((sum, item) => sum + item.quantity * unit, 0));
 
 test('10 percent off 1000 pence leaves 900 pence', () => {
   expect(applyCoupon(1000, { type: 'percent', value: 10 })).toBe(900);
@@ -63,7 +63,7 @@ test('the coupon saving and the discounted price add up to the cart price', () =
 
 test('a percent coupon never gives back more than the price', () => {
   const bad = [];
-  for (let pence = 0; pence <= CARTS_PER_TEST; pence++) {
+  for (let pence = 0; pence <= CARTS_PER_COUPON_TEST; pence++) {
     if (couponSaving(pence, { type: 'percent', value: 60 }) > pence) {
       bad.push(pence);
     }
